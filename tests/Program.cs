@@ -2,7 +2,7 @@ using TaskTracker.Api;
 
 var service = new TaskService();
 Check(service.TryCreate(new TaskInput("  Buy milk  ", "  2 liters "), out var created, out _), "create valid task");
-Check(created is { Id: 2, Title: "Buy milk", Description: "2 liters", IsCompleted: false }, "trim fields and assign defaults");
+Check(created is { Id: 1, Title: "Buy milk", Description: "2 liters", IsCompleted: false }, "trim fields and assign defaults");
 Check(service.GetAll().Count == 1 && service.Get(1) == created, "read created task");
 Check(!service.TryCreate(new TaskInput("   ", null), out _, out var validationError) && validationError == "Title is required.", "reject empty title");
 Check(!service.TryUpdate(99, new TaskInput("Missing", null), out _, out var missingError) && missingError == "Task not found.", "reject unknown task id");
