@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "p5-demo-token"
+description = "Synthetic token for the practice 5 demo"
+regex = '''\bp5-demo-[A-Za-z0-9]{20}\b'''
+keywords = ["p5-demo-"]
